@@ -1,15 +1,23 @@
 [
 	{
 		"speaker": 2,
+		"type": "basic",
 		"line": "Hello Adam. I have just created you."
 	},
 	{
 		"speaker": 1,
+		"type": "basic",
 		"line": "Thanks God. Hey where's the garden"
 	},
 	{
 		"speaker": 2,
+		"type": "basic",
 		"line": "That will come later, when Donna
 		figures out a tilemap for this game"
+	},
+	{
+		"speaker": 2,
+		"type": "text",
+		"line": "Ok bye"
 	},
 ]

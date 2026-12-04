@@ -6,6 +6,7 @@ extends Area2D
 @export var image_path: String
 var player_image_path: String
 var approachable: bool = false
+var inputs: Array
 
 func _ready() -> void:
 	$Label.hide()
@@ -17,6 +18,11 @@ func _process(delta: float) -> void:
 		convo.icon1 = player_image_path
 		convo.icon2 = image_path
 		get_tree().root.add_child(convo)
+		await convo.tree_exiting
+		inputs = convo.inputs
+		print(inputs)
+		
+		
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

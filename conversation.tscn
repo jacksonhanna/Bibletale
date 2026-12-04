@@ -62,3 +62,16 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 autowrap_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="ColorRect" unique_id=868919162]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_right = 195.0
+grow_vertical = 0
+placeholder_text = "Answer Here"
+max_length = 16
+backspace_deletes_composite_character_enabled = true
+virtual_keyboard_enabled = false

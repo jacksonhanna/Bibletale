@@ -2,8 +2,16 @@ extends Node2D
 
 const Art = preload("res://game/art.gd")
 const PlayerScript = preload("res://game/player.gd")
-const AnimalScript = preload("res://game/animal.gd")
 const Battle = preload("res://game/battle.gd")
+const ANIMAL_SCENES := {
+	"horse": preload("res://game/animals/horse.tscn"),
+	"sheep": preload("res://game/animals/sheep.tscn"),
+	"rabbit": preload("res://game/animals/rabbit.tscn"),
+	"monkey": preload("res://game/animals/monkey.tscn"),
+	"parrot": preload("res://game/animals/parrot.tscn"),
+	"lion": preload("res://game/animals/lion.tscn"),
+	"elephant": preload("res://game/animals/elephant.tscn"),
+}
 
 const W := 1152.0
 const H := 648.0
@@ -210,9 +218,16 @@ func _load_room(id: Vector2i, pos: Vector2) -> void:
 		a.queue_free()
 	animals.clear()
 	for spec in _animal_layout(id):
-		var a: Node2D = AnimalScript.new()
-		a.setup(self, spec[0], spec[1], Game.phase == "fall", spec[2], spec[3])
+		var species: String = spec[0]
+		var animal_pos: Vector2 = spec[1]
+		var patrol: Array = spec[2]
+		var angles: Array = spec[3]
+		var animal_scene: PackedScene = ANIMAL_SCENES[species]
+		var a: Node2D = animal_scene.instantiate()
+		a.species = species
+		a.position = animal_pos
 		entities.add_child(a)
+		a.setup(self, Game.phase == "fall", animal_pos, patrol, angles)
 		animals.append(a)
 	player.position = pos
 	entry_pos = pos

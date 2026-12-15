@@ -1,0 +1,117 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/dialogue.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/dialogue_portrait.tscn" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.04, 0.06, 0.96)
+border_color = Color(0.95, 0.92, 0.8, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice"]
+bg_color = Color(0.04, 0.04, 0.06, 0.96)
+border_color = Color(0.95, 0.92, 0.8, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Dialogue" type="CanvasLayer"]
+layer = 20
+process_mode = 3
+script = ExtResource("1")
+
+[node name="DialoguePanel" type="Panel" parent="."]
+visible = false
+offset_left = 76.0
+offset_top = 452.0
+offset_right = 1076.0
+offset_bottom = 628.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Portrait" parent="DialoguePanel" instance=ExtResource("2")]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 162.0
+offset_bottom = 162.0
+
+[node name="Speaker" type="Label" parent="DialoguePanel"]
+offset_left = 180.0
+offset_top = 12.0
+offset_right = 974.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+
+[node name="Text" type="Label" parent="DialoguePanel"]
+offset_left = 180.0
+offset_top = 44.0
+offset_right = 974.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.97, 0.95, 0.9, 1)
+autowrap_mode = 3
+
+[node name="NameEdit" type="LineEdit" parent="DialoguePanel"]
+visible = false
+offset_left = 26.0
+offset_top = 100.0
+offset_right = 446.0
+offset_bottom = 144.0
+max_length = 14
+theme_override_font_sizes/font_size = 24
+
+[node name="ChoicePanel" type="Panel" parent="."]
+visible = false
+offset_left = 716.0
+offset_top = 340.0
+offset_right = 1076.0
+offset_bottom = 448.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choice")
+
+[node name="Option0" type="Label" parent="ChoicePanel"]
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 760.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 22
+
+[node name="Option1" type="Label" parent="ChoicePanel"]
+offset_left = 20.0
+offset_top = 48.0
+offset_right = 760.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 22
+
+[node name="Option2" type="Label" parent="ChoicePanel"]
+offset_left = 20.0
+offset_top = 84.0
+offset_right = 760.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 22
+
+[node name="Option3" type="Label" parent="ChoicePanel"]
+offset_left = 20.0
+offset_top = 120.0
+offset_right = 760.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 22
+
+[node name="Option4" type="Label" parent="ChoicePanel"]
+offset_left = 20.0
+offset_top = 156.0
+offset_right = 760.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 22
+

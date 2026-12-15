@@ -1,9 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://game/animals/sheep.gd" id="1"]
+[ext_resource type="Script" path="res://game/animal.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/animal_overlay.tscn" id="2"]
 
 [node name="Sheep" type="Node2D"]
 script = ExtResource("1")
+species = "sheep"
 
 [node name="Visual" type="Node2D" parent="."]
 
@@ -64,3 +66,5 @@ polygon = PackedVector2Array(10, -22, 13, -24, 15, -21, 12, -19)
 [node name="Eye" type="Polygon2D" parent="Visual"]
 color = Color(0.95, 0.9, 0.8, 1.0)
 polygon = PackedVector2Array(15, -19, 17, -19, 17, -17, 15, -17)
+
+[node name="AnimalOverlay" parent="." instance=ExtResource("2")]

@@ -1,8 +1,8 @@
 extends Node
 
-const Intro = preload("res://game/intro.gd")
-const World = preload("res://game/world.gd")
-const Ending = preload("res://game/ending.gd")
+const Intro: PackedScene = preload("res://game/intro.tscn")
+const World: PackedScene = preload("res://game/world.tscn")
+const Ending: PackedScene = preload("res://game/ending.tscn")
 
 var current: Node
 var frames: int = 0
@@ -32,11 +32,11 @@ func goto(phase: String) -> void:
 	match phase:
 		"intro":
 			Game.reset_story()
-			current = Intro.new()
+			current = Intro.instantiate()
 		"ending":
-			current = Ending.new()
+			current = Ending.instantiate()
 		_:
-			current = World.new()
+			current = World.instantiate()
 	add_child(current)
 
 

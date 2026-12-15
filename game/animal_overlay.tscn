@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[node name="AnimalOverlay" type="Node2D"]
+
+[node name="VisionCone" type="Polygon2D" parent="."]
+position = Vector2(0, -12)
+visible = false
+color = Color(1, 0.85, 0.3, 0.16)
+polygon = PackedVector2Array(0, 0, 90, -118, 190, -126, 190, -95, 190, -64, 190, -32, 190, 0, 190, 32, 190, 64, 190, 95, 190, 126, 90, 118)
+
+[node name="Name" type="Label" parent="."]
+offset_left = -60.0
+offset_top = 18.0
+offset_right = 60.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+horizontal_alignment = 1
+
+[node name="Bubble" type="Node2D" parent="."]
+position = Vector2(0, -78)
+visible = false
+
+[node name="Background" type="Polygon2D" parent="Bubble"]
+color = Color(1, 1, 1, 0.92)
+polygon = PackedVector2Array(-88, -14, 88, -14, 88, 14, -88, 14)
+
+[node name="Border" type="Line2D" parent="Bubble"]
+points = PackedVector2Array(-88, -14, 88, -14, 88, 14, -88, 14, -88, -14)
+width = 2.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Text" type="Label" parent="Bubble"]
+offset_left = -80.0
+offset_top = -11.0
+offset_right = 80.0
+offset_bottom = 12.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.55, 0.05, 0.05, 1)
+horizontal_alignment = 1
+
+[node name="Mood" type="Label" parent="."]
+offset_left = -14.0
+offset_top = -62.0
+offset_right = 14.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.85, 0.7, 1)
+horizontal_alignment = 1

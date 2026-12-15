@@ -1,0 +1,642 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://game/intro.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/animals/horse.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://game/animals/sheep.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/animals/lion.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://game/animals/elephant.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://game/animals/rabbit.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://game/animals/monkey.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://game/animals/parrot.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://game/tree.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://game/person_visual.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://game/god.tscn" id="11"]
+
+[node name="Intro" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.02, 0.02, 0.04, 1)
+mouse_filter = 2
+
+[node name="Creation" type="Node2D" parent="."]
+visible = false
+
+[node name="Sky" type="Node2D" parent="Creation"]
+
+[node name="Night" type="ColorRect" parent="Creation/Sky"]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.01, 0.01, 0.02, 1)
+mouse_filter = 2
+
+[node name="NightGlow" type="Polygon2D" parent="Creation/Sky"]
+visible = false
+position = Vector2(576, 120)
+color = Color(1, 0.95, 0.8, 0.08)
+polygon = PackedVector2Array(-20, 0, -18, -8, -14, -14, -8, -18, 0, -20, 8, -18, 14, -14, 18, -8, 20, 0, 18, 8, 14, 14, 8, 18, 0, 20, -8, 18, -14, 14, -18, 8)
+scale = Vector2(28, 28)
+
+[node name="Bands" type="Node2D" parent="Creation/Sky"]
+visible = false
+
+[node name="Band1" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_right = 1152.0
+offset_bottom = 28.0
+color = Color(0.25, 0.45, 0.85, 1)
+mouse_filter = 2
+
+[node name="Band2" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 27.0
+offset_right = 1152.0
+offset_bottom = 55.0
+color = Color(0.29, 0.49, 0.86, 1)
+mouse_filter = 2
+
+[node name="Band3" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 54.0
+offset_right = 1152.0
+offset_bottom = 83.0
+color = Color(0.33, 0.53, 0.88, 1)
+mouse_filter = 2
+
+[node name="Band4" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 82.0
+offset_right = 1152.0
+offset_bottom = 110.0
+color = Color(0.37, 0.57, 0.89, 1)
+mouse_filter = 2
+
+[node name="Band5" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 109.0
+offset_right = 1152.0
+offset_bottom = 138.0
+color = Color(0.41, 0.61, 0.90, 1)
+mouse_filter = 2
+
+[node name="Band6" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 137.0
+offset_right = 1152.0
+offset_bottom = 165.0
+color = Color(0.45, 0.65, 0.91, 1)
+mouse_filter = 2
+
+[node name="Band7" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 164.0
+offset_right = 1152.0
+offset_bottom = 193.0
+color = Color(0.49, 0.69, 0.92, 1)
+mouse_filter = 2
+
+[node name="Band8" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 192.0
+offset_right = 1152.0
+offset_bottom = 220.0
+color = Color(0.53, 0.73, 0.93, 1)
+mouse_filter = 2
+
+[node name="Band9" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 219.0
+offset_right = 1152.0
+offset_bottom = 248.0
+color = Color(0.57, 0.77, 0.94, 1)
+mouse_filter = 2
+
+[node name="Band10" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 247.0
+offset_right = 1152.0
+offset_bottom = 275.0
+color = Color(0.61, 0.81, 0.95, 1)
+mouse_filter = 2
+
+[node name="Band11" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 274.0
+offset_right = 1152.0
+offset_bottom = 303.0
+color = Color(0.65, 0.83, 0.96, 1)
+mouse_filter = 2
+
+[node name="Band12" type="ColorRect" parent="Creation/Sky/Bands"]
+offset_top = 302.0
+offset_right = 1152.0
+offset_bottom = 330.0
+color = Color(0.70, 0.85, 0.98, 1)
+mouse_filter = 2
+
+[node name="Sun" type="Polygon2D" parent="Creation/Sky"]
+visible = false
+position = Vector2(200, 60)
+color = Color(1, 0.88, 0.35, 1)
+polygon = PackedVector2Array(38, 0, 33, 19, 19, 33, 0, 38, -19, 33, -33, 19, -38, 0, -33, -19, -19, -33, 0, -38, 19, -33, 33, -19)
+scale = Vector2(1.42, 1.42)
+
+[node name="SunGlow" type="Polygon2D" parent="Creation/Sky/Sun"]
+color = Color(1, 0.9, 0.4, 0.25)
+polygon = PackedVector2Array(-38, 0, -33, -19, -19, -33, 0, -38, 19, -33, 33, -19, 38, 0, 33, 19, 19, 33, 0, 38, -19, 33, -33, 19)
+scale = Vector2(1.42, 1.42)
+
+[node name="Moon" type="Node2D" parent="Creation/Sky"]
+visible = false
+position = Vector2(960, 80)
+
+[node name="Disc" type="Polygon2D" parent="Creation/Sky/Moon"]
+color = Color(0.95, 0.95, 0.9, 0.85)
+polygon = PackedVector2Array(24, 0, 21, 12, 12, 21, 0, 24, -12, 21, -21, 12, -24, 0, -21, -12, -12, -21, 0, -24, 12, -21, 21, -12)
+
+[node name="Shadow" type="Polygon2D" parent="Creation/Sky/Moon"]
+position = Vector2(9, -5)
+color = Color(0.61, 0.81, 0.95, 1)
+polygon = PackedVector2Array(21, 0, 18, 11, 11, 18, 0, 21, -11, 18, -18, 11, -21, 0, -18, -11, -11, -18, 0, -21, 11, -18, 18, -11)
+
+[node name="Stars" type="Node2D" parent="Creation/Sky"]
+visible = false
+
+[node name="Star1" type="Polygon2D" parent="Creation/Sky/Stars"]
+position = Vector2(600, 28)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Star2" type="Polygon2D" parent="Creation/Sky/Stars"]
+position = Vector2(690, 66)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Star3" type="Polygon2D" parent="Creation/Sky/Stars"]
+position = Vector2(780, 34)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Star4" type="Polygon2D" parent="Creation/Sky/Stars"]
+position = Vector2(870, 112)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Star5" type="Polygon2D" parent="Creation/Sky/Stars"]
+position = Vector2(1020, 46)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Star6" type="Polygon2D" parent="Creation/Sky/Stars"]
+position = Vector2(1090, 138)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Water" type="ColorRect" parent="Creation"]
+offset_top = 330.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.12, 0.35, 0.62, 1)
+mouse_filter = 2
+
+[node name="Waves" type="Node2D" parent="Creation"]
+visible = false
+
+[node name="Wave1" type="Line2D" parent="Creation/Waves"]
+points = PackedVector2Array(0, 0, 30, 2, 60, 0, 90, -2, 120, 0, 150, 2, 180, 0, 210, -2, 240, 0, 270, 2, 300, 0, 330, -2, 360, 0, 390, 2, 420, 0, 450, -2, 480, 0, 510, 2, 540, 0, 570, -2, 600, 0, 630, 2, 660, 0, 690, -2, 720, 0, 750, 2, 780, 0, 810, -2, 840, 0, 870, 2, 900, 0, 930, -2, 960, 0, 990, 2, 1020, 0, 1050, -2, 1080, 0, 1110, 2, 1152, 0)
+width = 2.0
+default_color = Color(1, 1, 1, 0.15)
+
+[node name="Wave2" type="Line2D" parent="Creation/Waves"]
+points = PackedVector2Array(0, 0, 30, -2, 60, 0, 90, 2, 120, 0, 150, -2, 180, 0, 210, 2, 240, 0, 270, -2, 300, 0, 330, 2, 360, 0, 390, -2, 420, 0, 450, 2, 480, 0, 510, -2, 540, 0, 570, 2, 600, 0, 630, -2, 660, 0, 690, 2, 720, 0, 750, -2, 780, 0, 810, 2, 840, 0, 870, -2, 900, 0, 930, 2, 960, 0, 990, -2, 1020, 0, 1050, 2, 1080, 0, 1110, -2, 1152, 0)
+width = 2.0
+default_color = Color(1, 1, 1, 0.15)
+
+[node name="Wave3" type="Line2D" parent="Creation/Waves"]
+points = PackedVector2Array(0, 0, 30, 2, 60, 0, 90, -2, 120, 0, 150, 2, 180, 0, 210, -2, 240, 0, 270, 2, 300, 0, 330, -2, 360, 0, 390, 2, 420, 0, 450, -2, 480, 0, 510, 2, 540, 0, 570, -2, 600, 0, 630, 2, 660, 0, 690, -2, 720, 0, 750, 2, 780, 0, 810, -2, 840, 0, 870, 2, 900, 0, 930, -2, 960, 0, 990, 2, 1020, 0, 1050, -2, 1080, 0, 1110, 2, 1152, 0)
+width = 2.0
+default_color = Color(1, 1, 1, 0.15)
+
+[node name="Spirit" parent="Creation" instance=ExtResource("11")]
+
+[node name="Land" type="Node2D" parent="Creation"]
+visible = false
+
+[node name="Hill" type="Polygon2D" parent="Creation/Land"]
+color = Color(0.3, 0.55, 0.22, 1)
+polygon = PackedVector2Array(-10, 648, -10, 410, 35, 398, 80, 421, 125, 447, 170, 426, 215, 402, 260, 418, 305, 443, 350, 423, 395, 400, 440, 413, 485, 440, 530, 427, 575, 401, 620, 420, 665, 445, 710, 426, 755, 404, 800, 417, 845, 441, 890, 430, 935, 402, 980, 419, 1025, 445, 1070, 422, 1115, 402, 1162, 418, 1162, 648)
+
+[node name="Trees" type="Node2D" parent="Creation/Land"]
+
+[node name="Tree1" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(70, 420)
+scale = Vector2(0.55, 0.55)
+kind = "fig"
+
+[node name="Tree2" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(198, 440)
+scale = Vector2(0.55, 0.55)
+kind = "oak"
+
+[node name="Tree3" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(326, 395)
+scale = Vector2(0.55, 0.55)
+kind = "oak"
+
+[node name="Tree4" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(454, 430)
+scale = Vector2(0.55, 0.55)
+kind = "fig"
+
+[node name="Tree5" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(582, 405)
+scale = Vector2(0.55, 0.55)
+kind = "oak"
+
+[node name="Tree6" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(710, 438)
+scale = Vector2(0.55, 0.55)
+kind = "oak"
+
+[node name="Tree7" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(838, 400)
+scale = Vector2(0.55, 0.55)
+kind = "fig"
+
+[node name="Tree8" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(966, 430)
+scale = Vector2(0.55, 0.55)
+kind = "oak"
+
+[node name="Tree9" parent="Creation/Land/Trees" instance=ExtResource("9")]
+position = Vector2(1094, 410)
+scale = Vector2(0.55, 0.55)
+kind = "oak"
+
+[node name="Flowers" type="Node2D" parent="Creation/Land"]
+
+[node name="Flower1" type="Polygon2D" parent="Creation/Land/Flowers"]
+position = Vector2(110, 510)
+color = Color(1, 0.7, 0.8, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower2" type="Polygon2D" parent="Creation/Land/Flowers"]
+position = Vector2(280, 550)
+color = Color(1, 0.85, 0.35, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower3" type="Polygon2D" parent="Creation/Land/Flowers"]
+position = Vector2(450, 520)
+color = Color(0.8, 0.8, 1, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower4" type="Polygon2D" parent="Creation/Land/Flowers"]
+position = Vector2(710, 540)
+color = Color(1, 0.7, 0.8, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower5" type="Polygon2D" parent="Creation/Land/Flowers"]
+position = Vector2(940, 510)
+color = Color(0.8, 0.8, 1, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Fish" type="Node2D" parent="Creation"]
+visible = false
+
+[node name="Fish1" type="Node2D" parent="Creation/Fish"]
+position = Vector2(1100, 336)
+
+[node name="Body" type="Polygon2D" parent="Creation/Fish/Fish1"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(-5, 0, -3, -4, 3, -4, 5, 0, 3, 4, -3, 4)
+
+[node name="Tail" type="Polygon2D" parent="Creation/Fish/Fish1"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(4, 0, 11, -5, 11, 5)
+
+[node name="Fish2" type="Node2D" parent="Creation/Fish"]
+position = Vector2(870, 340)
+scale = Vector2(0.8, 0.8)
+
+[node name="Body" type="Polygon2D" parent="Creation/Fish/Fish2"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(-5, 0, -3, -4, 3, -4, 5, 0, 3, 4, -3, 4)
+
+[node name="Tail" type="Polygon2D" parent="Creation/Fish/Fish2"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(4, 0, 11, -5, 11, 5)
+
+[node name="Fish3" type="Node2D" parent="Creation/Fish"]
+position = Vector2(640, 344)
+scale = Vector2(1.1, 1.1)
+
+[node name="Body" type="Polygon2D" parent="Creation/Fish/Fish3"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(-5, 0, -3, -4, 3, -4, 5, 0, 3, 4, -3, 4)
+
+[node name="Tail" type="Polygon2D" parent="Creation/Fish/Fish3"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(4, 0, 11, -5, 11, 5)
+
+[node name="Fish4" type="Node2D" parent="Creation/Fish"]
+position = Vector2(410, 348)
+
+[node name="Body" type="Polygon2D" parent="Creation/Fish/Fish4"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(-5, 0, -3, -4, 3, -4, 5, 0, 3, 4, -3, 4)
+
+[node name="Tail" type="Polygon2D" parent="Creation/Fish/Fish4"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(4, 0, 11, -5, 11, 5)
+
+[node name="Fish5" type="Node2D" parent="Creation/Fish"]
+position = Vector2(180, 352)
+scale = Vector2(0.9, 0.9)
+
+[node name="Body" type="Polygon2D" parent="Creation/Fish/Fish5"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(-5, 0, -3, -4, 3, -4, 5, 0, 3, 4, -3, 4)
+
+[node name="Tail" type="Polygon2D" parent="Creation/Fish/Fish5"]
+color = Color(1, 0.6, 0.2, 0.7)
+polygon = PackedVector2Array(4, 0, 11, -5, 11, 5)
+
+[node name="Life" type="Node2D" parent="Creation"]
+visible = false
+
+[node name="Bird1" type="Line2D" parent="Creation/Life"]
+points = PackedVector2Array(-10, 0, 0, 6, 10, 0)
+width = 2.5
+default_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Bird2" type="Line2D" parent="Creation/Life"]
+points = PackedVector2Array(-10, 0, 0, 6, 10, 0)
+width = 2.5
+default_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Bird3" type="Line2D" parent="Creation/Life"]
+points = PackedVector2Array(-10, 0, 0, 6, 10, 0)
+width = 2.5
+default_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Bird4" type="Line2D" parent="Creation/Life"]
+points = PackedVector2Array(-10, 0, 0, 6, 10, 0)
+width = 2.5
+default_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Bird5" type="Line2D" parent="Creation/Life"]
+points = PackedVector2Array(-10, 0, 0, 6, 10, 0)
+width = 2.5
+default_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Bird6" type="Line2D" parent="Creation/Life"]
+points = PackedVector2Array(-10, 0, 0, 6, 10, 0)
+width = 2.5
+default_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Bird7" type="Line2D" parent="Creation/Life"]
+points = PackedVector2Array(-10, 0, 0, 6, 10, 0)
+width = 2.5
+default_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Animals" type="Node2D" parent="Creation"]
+visible = false
+
+[node name="horse" parent="Creation/Animals" instance=ExtResource("2")]
+position = Vector2(180, 520)
+scale = Vector2(1.7, 1.7)
+metadata/base_y = 520.0
+
+[node name="sheep" parent="Creation/Animals" instance=ExtResource("3")]
+position = Vector2(330, 560)
+scale = Vector2(1.7, 1.7)
+metadata/base_y = 560.0
+
+[node name="lion" parent="Creation/Animals" instance=ExtResource("4")]
+position = Vector2(520, 540)
+scale = Vector2(1.7, 1.7)
+metadata/base_y = 540.0
+
+[node name="elephant" parent="Creation/Animals" instance=ExtResource("5")]
+position = Vector2(760, 520)
+scale = Vector2(1.7, 1.7)
+metadata/base_y = 520.0
+
+[node name="rabbit" parent="Creation/Animals" instance=ExtResource("6")]
+position = Vector2(900, 580)
+scale = Vector2(1.7, 1.7)
+metadata/base_y = 580.0
+
+[node name="monkey" parent="Creation/Animals" instance=ExtResource("7")]
+position = Vector2(1030, 540)
+scale = Vector2(1.7, 1.7)
+metadata/base_y = 540.0
+
+[node name="parrot" parent="Creation/Animals" instance=ExtResource("8")]
+position = Vector2(620, 600)
+scale = Vector2(1.7, 1.7)
+metadata/base_y = 600.0
+
+[node name="Man" type="Node2D" parent="Creation"]
+visible = false
+
+[node name="Adam" parent="Creation/Man" instance=ExtResource("10")]
+position = Vector2(0, 0)
+who = "adam"
+dress = "fern"
+facing = Vector2(0, 1)
+scale = Vector2(2.2, 2.2)
+
+[node name="RestOverlay" type="ColorRect" parent="Creation"]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(1, 0.55, 0.25, 0.18)
+mouse_filter = 2
+
+[node name="Title" type="Node2D" parent="."]
+
+[node name="Stars" type="Node2D" parent="Title"]
+
+[node name="Star1" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(48, 62)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star2" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(154, 138)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star3" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(282, 64)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star4" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(390, 176)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star5" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(506, 58)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star6" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(640, 128)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star7" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(762, 54)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star8" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(890, 148)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star9" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(1012, 66)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="Star10" type="Polygon2D" parent="Title/Stars"]
+position = Vector2(1100, 176)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
+
+[node name="GameTitle" type="Label" parent="Title"]
+offset_top = 190.0
+offset_right = 1152.0
+offset_bottom = 282.0
+theme_override_font_sizes/font_size = 72
+theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
+horizontal_alignment = 1
+text = "BIBLETALE"
+
+[node name="Subtitle" type="Label" parent="Title"]
+offset_top = 278.0
+offset_right = 1152.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
+horizontal_alignment = 1
+text = "Genesis 1 - 3"
+
+[node name="Begin" type="Label" parent="Title"]
+offset_top = 390.0
+offset_right = 1152.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+text = "Press E to begin"
+
+[node name="Controls" type="Label" parent="Title"]
+offset_top = 448.0
+offset_right = 1152.0
+offset_bottom = 478.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+horizontal_alignment = 1
+text = "WASD / arrows: move     E: talk, confirm     Enter: type a name"
+
+[node name="SkipHint" type="Label" parent="."]
+offset_left = 930.0
+offset_top = 8.0
+offset_right = 1144.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+horizontal_alignment = 2
+text = "[Esc] skip intro"
+
+[node name="Dust" type="Node2D" parent="."]
+visible = false
+
+[node name="Ground" type="ColorRect" parent="Dust"]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.35, 0.25, 0.16, 1)
+mouse_filter = 2
+
+[node name="Motes" type="Node2D" parent="Dust"]
+
+[node name="Mote1" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote2" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote3" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote4" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote5" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote6" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote7" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote8" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote9" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote10" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote11" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote12" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote13" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote14" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote15" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote16" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote17" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote18" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote19" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Mote20" type="Polygon2D" parent="Dust/Motes"]
+color = Color(0.85, 0.7, 0.5, 0.6)
+polygon = PackedVector2Array(-2, 0, 0, -2, 2, 0, 0, 2)
+
+[node name="Glory" parent="Dust" instance=ExtResource("11")]
+position = Vector2(576, 230)
+scale = Vector2(1.4, 1.4)

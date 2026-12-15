@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[node name="God" type="Node2D"]
+
+[node name="OuterGlow" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.6, 0.1)
+polygon = PackedVector2Array(-65, 0, -53, -38, -38, -53, 0, -65, 38, -53, 53, -38, 65, 0, 53, 38, 38, 53, 0, 65, -38, 53, -53, 38)
+
+[node name="Rays" type="Node2D" parent="."]
+
+[node name="Ray0" type="Line2D" parent="Rays"]
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray1" type="Line2D" parent="Rays"]
+rotation = 0.628319
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray2" type="Line2D" parent="Rays"]
+rotation = 1.256637
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray3" type="Line2D" parent="Rays"]
+rotation = 1.884956
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray4" type="Line2D" parent="Rays"]
+rotation = 2.513274
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray5" type="Line2D" parent="Rays"]
+rotation = 3.141593
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray6" type="Line2D" parent="Rays"]
+rotation = 3.769911
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray7" type="Line2D" parent="Rays"]
+rotation = 4.39823
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray8" type="Line2D" parent="Rays"]
+rotation = 5.026548
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="Ray9" type="Line2D" parent="Rays"]
+rotation = 5.654867
+points = PackedVector2Array(0, -25, 0, -65)
+width = 3.0
+default_color = Color(1, 0.95, 0.7, 0.35)
+
+[node name="CoreGlow" type="Polygon2D" parent="."]
+color = Color(1, 0.96, 0.75, 0.18)
+polygon = PackedVector2Array(-42, 0, -34, -24, -24, -34, 0, -42, 24, -34, 34, -24, 42, 0, 34, 24, 24, 34, 0, 42, -24, 34, -34, 24)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(1, 1, 0.95, 0.9)
+polygon = PackedVector2Array(-10, 0, -8, -6, -6, -8, 0, -10, 6, -8, 8, -6, 10, 0, 8, 6, 6, 8, 0, 10, -6, 8, -8, 6)

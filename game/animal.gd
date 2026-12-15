@@ -1,7 +1,5 @@
 extends Node2D
 
-const Art = preload("res://game/art.gd")
-
 const VIEW_RANGE := 190.0
 const VIEW_HALF := 0.55
 const PATROL_SPEED := 70.0
@@ -27,6 +25,8 @@ var bubble: String = ""
 var bubble_timer: float = 0.0
 var moving: bool = false
 var scale_art: float = 1.5
+@onready var visual: Node2D = $Visual
+@onready var overlay: Node2D = $AnimalOverlay
 
 
 func setup(w: Node, sp: String, pos: Vector2, is_hostile: bool, points: Array, angles: Array) -> void:
@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 			_hostile(delta)
 		else:
 			_wander(delta)
-	queue_redraw()
+	_sync_visuals()
 
 
 func _wander(delta: float) -> void:
@@ -182,6 +182,7 @@ func reset_to_start() -> void:
 func say(text: String, seconds: float) -> void:
 	bubble = text
 	bubble_timer = seconds
+	_sync_visuals()
 
 
 func interact() -> void:
@@ -220,30 +221,19 @@ func _mood() -> String:
 	return "hostile"
 
 
-func _draw() -> void:
-	if hostile and state in ["patrol", "wait", "return", "alert", "chase"]:
-		_draw_cone()
-	var flip: float = 1.0 if cos(facing_angle) >= 0.0 else -1.0
-	Art.draw_animal(self, species, Vector2.ZERO, scale_art, flip, clock, _mood(), moving)
-	var font: Font = ThemeDB.fallback_font
-	if not hostile:
-		var label: String = Game.names.get(species, "?")
-		draw_string(font, Vector2(-60, 22), label, HORIZONTAL_ALIGNMENT_CENTER, 120, 15, Color(1, 1, 1, 0.85))
-	if bubble_timer > 0.0 and bubble != "":
-		var w: float = font.get_string_size(bubble, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 16
-		var top := Vector2(-w * 0.5, -78)
-		draw_rect(Rect2(top, Vector2(w, 28)), Color(1, 1, 1, 0.92))
-		draw_rect(Rect2(top, Vector2(w, 28)), Color(0, 0, 0), false, 2.0)
-		draw_string(font, top + Vector2(8, 20), bubble, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.55, 0.05, 0.05))
-
-
-func _draw_cone() -> void:
-	var origin := Vector2(0, -12)
-	var pts := PackedVector2Array([origin])
-	for i in 13:
-		var a: float = facing_angle - VIEW_HALF + (VIEW_HALF * 2.0) * i / 12.0
-		pts.append(origin + Vector2(cos(a), sin(a)) * VIEW_RANGE)
-	var col := Color(1.0, 0.85, 0.3, 0.16)
-	if state in ["alert", "chase"]:
-		col = Color(1.0, 0.2, 0.2, 0.26)
-	Art.poly(self, pts, col)
+func _sync_visuals() -> void:
+	visual.scale = Vector2(scale_art * (1.0 if cos(facing_angle) >= 0.0 else -1.0), scale_art)
+	visual.position.y = sin(clock * 12.0) * 1.5 if moving else 0.0
+	var cone: Polygon2D = overlay.get_node("VisionCone")
+	cone.visible = hostile and state in ["patrol", "wait", "return", "alert", "chase"]
+	cone.rotation = facing_angle
+	cone.color = Color(1.0, 0.2, 0.2, 0.26) if state in ["alert", "chase"] else Color(1.0, 0.85, 0.3, 0.16)
+	var name_label: Label = overlay.get_node("Name")
+	name_label.text = Game.names.get(species, "?")
+	name_label.visible = not hostile
+	var speech: Node2D = overlay.get_node("Bubble")
+	speech.visible = bubble_timer > 0.0 and bubble != ""
+	(speech.get_node("Text") as Label).text = bubble
+	var mood_label: Label = overlay.get_node("Mood")
+	mood_label.text = "HA!" if _mood() == "laugh" else "..." if _mood() == "sad" else ""
+	mood_label.visible = mood_label.text != ""

@@ -1,8 +1,11 @@
 extends Node2D
 
-const Art = preload("res://game/art.gd")
-const PlayerScript = preload("res://game/player.gd")
-const Battle = preload("res://game/battle.gd")
+const BattleScene: PackedScene = preload("res://game/battle.tscn")
+const AdamScene: PackedScene = preload("res://game/adam.tscn")
+const EveScene: PackedScene = preload("res://game/eve.tscn")
+const TreeScene: PackedScene = preload("res://game/tree.tscn")
+const BushScene: PackedScene = preload("res://game/bush.tscn")
+const LaughLabelScene: PackedScene = preload("res://game/laugh_label.tscn")
 const ANIMAL_SCENES := {
 	"horse": preload("res://game/animals/horse.tscn"),
 	"sheep": preload("res://game/animals/sheep.tscn"),
@@ -30,8 +33,16 @@ const FALLEN_TINT := Color(0.74, 0.66, 0.80)
 var room: Vector2i = GLADE
 var def: Dictionary = {}
 var solids: Array[Rect2] = []
-var entities: Node2D
-var overlay: Node2D
+@onready var entities: Node2D = $Entities
+@onready var props_back: Node2D = $PropsBack
+@onready var props_front: Node2D = $PropsFront
+@onready var room_background: Node2D = $RoomBackground
+@onready var hud: CanvasLayer = $HUD
+@onready var title_label: Label = $HUD/Title
+@onready var objective_label: Label = $HUD/Objective
+@onready var shame_bar: Control = $HUD/ShameBar
+@onready var fade: ColorRect = $HUD/FadeLayer/Fade
+@onready var flash: ColorRect = $HUD/Flash
 var player: Node2D
 var eve: Node2D
 var animals: Array = []
@@ -46,35 +57,20 @@ var fruit_taken: bool = false
 var fruit_visible: bool = false
 var fruit_pos: Vector2 = Vector2.ZERO
 
-var hud: CanvasLayer
-var title_label: Label
-var objective_label: Label
-var shame_bar: Control
-var fade: ColorRect
-var flash: ColorRect
 var laugh_labels: Array[Label] = []
 
 
 func _ready() -> void:
-	tint = CanvasModulate.new()
+	tint = $PhaseTint
 	tint.color = FALLEN_TINT if Game.phase == "fall" else Color.WHITE
-	add_child(tint)
-	entities = Node2D.new()
-	entities.y_sort_enabled = true
-	add_child(entities)
-	overlay = Node2D.new()
-	overlay.draw.connect(_draw_overlay)
-	add_child(overlay)
-	player = PlayerScript.new()
+	player = AdamScene.instantiate()
 	player.world = self
 	entities.add_child(player)
-	eve = PlayerScript.new()
+	eve = EveScene.instantiate()
 	eve.world = self
-	eve.who = "eve"
 	eve.scripted = true
 	eve.visible = false
 	entities.add_child(eve)
-	_build_hud()
 	if Game.phase == "fall":
 		player.dress = "fig"
 		eve.dress = "fig"
@@ -217,6 +213,10 @@ func _load_room(id: Vector2i, pos: Vector2) -> void:
 	for a in animals:
 		a.queue_free()
 	animals.clear()
+	for node in props_back.get_children():
+		node.queue_free()
+	for node in props_front.get_children():
+		node.queue_free()
 	for spec in _animal_layout(id):
 		var species: String = spec[0]
 		var animal_pos: Vector2 = spec[1]
@@ -224,11 +224,11 @@ func _load_room(id: Vector2i, pos: Vector2) -> void:
 		var angles: Array = spec[3]
 		var animal_scene: PackedScene = ANIMAL_SCENES[species]
 		var a: Node2D = animal_scene.instantiate()
-		a.species = species
 		a.position = animal_pos
 		entities.add_child(a)
-		a.setup(self, Game.phase == "fall", animal_pos, patrol, angles)
+		a.setup(self, species, animal_pos, Game.phase == "fall", patrol, angles)
 		animals.append(a)
+	_sync_room_visuals(ex)
 	player.position = pos
 	entry_pos = pos
 	grace = 1.2
@@ -239,7 +239,69 @@ func _load_room(id: Vector2i, pos: Vector2) -> void:
 	title_label.text = def["title"]
 	title_label.modulate.a = 1.0
 	create_tween().tween_property(title_label, "modulate:a", 0.0, 2.5).set_delay(1.5)
-	queue_redraw()
+
+
+func _sync_room_visuals(exits: Dictionary) -> void:
+	var ground: Color = def["ground"]
+	(room_background.get_node("Ground") as Polygon2D).color = ground
+	var path_color: Color = ground.lerp(Color(0.75, 0.65, 0.45), 0.55)
+	for direction in ["North", "South", "West", "East"]:
+		var enabled: bool = bool(exits[direction.to_lower().left(1)])
+		var path: Polygon2D = room_background.get_node("Path" + direction)
+		path.visible = enabled
+		path.color = path_color
+		var path_overlay: Polygon2D = room_background.get_node("PathOverlay" + direction)
+		path_overlay.visible = enabled
+		path_overlay.color = ground.lerp(Color(0.75, 0.65, 0.45), 0.7)
+	var water: Array = def["water"]
+	var river: bool = def.has("river")
+	room_background.get_node("Pool").visible = not river and not water.is_empty()
+	room_background.get_node("River").visible = river
+	if not river and not water.is_empty():
+		room_background.get_node("Pool").position = water[0].position
+	room_background.get_node("ThicketGround").visible = def.has("thicket")
+	room_background.get_node("FlowerPatch").visible = def.has("flowers")
+	$AmbientLife.visible = Game.phase != "fall"
+	$AmbientLife.room_seed = room.x * 7 + room.y * 13
+	$God.visible = room == GLADE and Game.phase != "fall"
+	$Serpent.visible = serpent_visible
+	$Fruit.visible = fruit_visible
+	$Fruit.position = fruit_pos
+	_add_room_trees()
+	_add_room_bushes()
+
+
+func _add_room_trees() -> void:
+	for tree_data in def["trees"]:
+		var tree_pos := Vector2(float(tree_data[0]), float(tree_data[1]))
+		var kind: String = tree_data[2]
+		var trunk: Node2D = TreeScene.instantiate()
+		trunk.set("kind", kind)
+		trunk.position = tree_pos
+		props_back.add_child(trunk)
+		var canopy: Node2D = TreeScene.instantiate()
+		canopy.set("kind", kind)
+		canopy.set("canopy_only", true)
+		canopy.set("fruit_taken", fruit_taken and kind == "knowledge")
+		canopy.position = tree_pos
+		props_front.add_child(canopy)
+
+
+func _add_room_bushes() -> void:
+	for bush_rect: Rect2 in def["bushes"]:
+		_add_bush(bush_rect)
+	if def.has("thicket"):
+		_add_bush(def["thicket"])
+	for wall: Rect2 in solids:
+		if wall.size.x >= EDGE - 0.5 and wall.size.y >= EDGE - 0.5 and (wall.position.x <= 0.5 or wall.position.y <= 0.5 or wall.end.x >= W - 0.5 or wall.end.y >= H - 0.5):
+			_add_bush(wall.grow(6.0))
+
+
+func _add_bush(rect: Rect2) -> void:
+	var bush: Node2D = BushScene.instantiate()
+	bush.position = rect.position
+	bush.scale = Vector2(rect.size.x / 120.0, rect.size.y / 70.0)
+	props_front.add_child(bush)
 
 
 func _edge(open: bool, horizontal: bool, at: float) -> void:
@@ -279,10 +341,20 @@ func player_hidden() -> bool:
 func _process(delta: float) -> void:
 	clock += delta
 	grace = maxf(0.0, grace - delta)
-	queue_redraw()
-	overlay.queue_redraw()
-	shame_bar.queue_redraw()
 	shame_bar.visible = Game.phase == "fall"
+	($HUD/ShameBar/Fill as ColorRect).size.x = 170.0 * Game.shame / 100.0
+	$AmbientLife.visible = Game.phase != "fall"
+	$Serpent.visible = serpent_visible
+	$Fruit.visible = fruit_visible
+	$Fruit.position = fruit_pos
+	for prop in props_front.get_children():
+		var canopy: Node = prop.get_node_or_null("CanopyGroup")
+		if canopy:
+			prop.set("fruit_taken", fruit_taken)
+	$Prompt.visible = prompt_target != null and Game.can_act()
+	if $Prompt.visible:
+		var prompt_at: Vector2 = GOD_POS if prompt_target is String else prompt_target.position
+		$Prompt.position = prompt_at + Vector2(0, -70)
 	var hidden: bool = player_hidden()
 	player.hidden_alpha = 0.55 if hidden else 1.0
 	if transitioning or not Game.can_act():
@@ -382,7 +454,7 @@ func begin_battle(animal: Node2D) -> void:
 	if Game.in_battle:
 		return
 	Game.in_battle = true
-	var b: CanvasLayer = Battle.new()
+	var b: CanvasLayer = BattleScene.instantiate()
 	b.species = animal.species
 	add_child(b)
 	var result: String = await b.finished
@@ -551,12 +623,8 @@ func _reach_thicket() -> void:
 
 
 func _distant_laugh(species: String) -> void:
-	var l := Label.new()
+	var l: Label = LaughLabelScene.instantiate()
 	l.text = Game.SPECIES[species]["laugh"]
-	l.add_theme_font_size_override("font_size", 30)
-	l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.85))
-	l.add_theme_color_override("font_outline_color", Color(0.3, 0.0, 0.0))
-	l.add_theme_constant_override("outline_size", 6)
 	l.position = Vector2(randf_range(60, 700), randf_range(80, 300))
 	hud.add_child(l)
 	var tw := l.create_tween()
@@ -590,148 +658,3 @@ func _auto_play() -> void:
 	if Game.phase == "fall":
 		await _go_room(WEST, Vector2(W - 60, 324))
 		player.position = def["thicket"].get_center()
-
-
-# ---------------------------------------------------------------- drawing
-
-func _build_hud() -> void:
-	hud = CanvasLayer.new()
-	hud.layer = 5
-	add_child(hud)
-	title_label = Label.new()
-	title_label.position = Vector2(20, 12)
-	title_label.add_theme_font_size_override("font_size", 26)
-	title_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	title_label.add_theme_constant_override("outline_size", 6)
-	hud.add_child(title_label)
-	objective_label = Label.new()
-	objective_label.position = Vector2(20, 606)
-	objective_label.size = Vector2(800, 30)
-	objective_label.add_theme_font_size_override("font_size", 18)
-	objective_label.add_theme_color_override("font_color", Color(1.0, 0.95, 0.75))
-	objective_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	objective_label.add_theme_constant_override("outline_size", 6)
-	hud.add_child(objective_label)
-	shame_bar = Control.new()
-	shame_bar.position = Vector2(W - 270, 14)
-	shame_bar.size = Vector2(250, 40)
-	shame_bar.draw.connect(_draw_shame_bar)
-	hud.add_child(shame_bar)
-	flash = ColorRect.new()
-	flash.size = Vector2(W, H)
-	flash.color = Color(1, 0, 0, 0)
-	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.add_child(flash)
-	var top := CanvasLayer.new()
-	top.layer = 30
-	add_child(top)
-	fade = ColorRect.new()
-	fade.size = Vector2(W, H)
-	fade.color = Color(0, 0, 0, 0)
-	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top.add_child(fade)
-
-
-func _draw_shame_bar() -> void:
-	var font: Font = ThemeDB.fallback_font
-	shame_bar.draw_string(font, Vector2(0, 22), "SHAME", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.9))
-	var r := Rect2(70, 6, 170, 22)
-	shame_bar.draw_rect(r, Color(0.1, 0.05, 0.08))
-	shame_bar.draw_rect(Rect2(r.position, Vector2(r.size.x * Game.shame / 100.0, r.size.y)), Color(0.85, 0.2, 0.3))
-	shame_bar.draw_rect(r, Color(1, 1, 1), false, 2.0)
-
-
-func _draw() -> void:
-	if def.is_empty():
-		return
-	var ground: Color = def["ground"]
-	draw_rect(Rect2(0, 0, W, H), ground)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(room)
-	for i in 160:
-		var gp := Vector2(rng.randf_range(0, W), rng.randf_range(0, H))
-		draw_line(gp, gp + Vector2(-2, -7), ground.darkened(0.15), 2.0)
-		draw_line(gp + Vector2(3, 0), gp + Vector2(4, -8), ground.lightened(0.1), 2.0)
-	var flowers: int = def.get("flowers", 30)
-	for i in flowers:
-		var fp := Vector2(rng.randf_range(50, W - 50), rng.randf_range(50, H - 50))
-		var fc: Color = [Color(1, 0.8, 0.9), Color(1, 1, 0.6), Color(0.8, 0.8, 1.0), Color(1, 1, 1)][i % 4]
-		draw_circle(fp, 3.0, fc)
-		draw_circle(fp, 1.2, Color(1, 0.8, 0.2))
-	var ex: Dictionary = _exits(room)
-	var path_col: Color = ground.lerp(Color(0.75, 0.65, 0.45), 0.55)
-	if ex["n"]:
-		draw_rect(Rect2(GAP_X.x + 20, 0, GAP_X.y - GAP_X.x - 40, H * 0.5), path_col)
-	if ex["s"]:
-		draw_rect(Rect2(GAP_X.x + 20, H * 0.5, GAP_X.y - GAP_X.x - 40, H * 0.5), path_col)
-	if ex["w"]:
-		draw_rect(Rect2(0, GAP_Y.x + 20, W * 0.5, GAP_Y.y - GAP_Y.x - 40), path_col)
-	if ex["e"]:
-		draw_rect(Rect2(W * 0.5, GAP_Y.x + 20, W * 0.5, GAP_Y.y - GAP_Y.x - 40), path_col)
-	draw_circle(Vector2(W * 0.5, H * 0.5), 60, path_col)
-	for w in def["water"]:
-		draw_rect(w, Color(0.20, 0.45, 0.78))
-		for row in int(w.size.y / 18.0):
-			var y: float = w.position.y + 10 + row * 18
-			var pts := PackedVector2Array()
-			for i in 30:
-				var x: float = w.position.x + w.size.x * i / 29.0
-				pts.append(Vector2(x, y + sin(x * 0.04 + clock * 2.0 + row) * 2.5))
-			draw_polyline(pts, Color(1, 1, 1, 0.25), 2.0)
-	if def.has("thicket"):
-		draw_rect(def["thicket"].grow(10), Color(0.05, 0.18, 0.08))
-	for t in def["trees"]:
-		Art.tree_trunk(self, Vector2(float(t[0]), float(t[1])), 1.0, t[2])
-	if room == GLADE and Game.phase != "fall":
-		Art.glory(self, GOD_POS, 1.0, clock, 0.9)
-
-
-func _draw_ambient_life() -> void:
-	var seed_base: int = room.x * 7 + room.y * 13
-	for i in 9:
-		var k: float = float(seed_base + i)
-		var c := Vector2(fmod(k * 173.0, W - 200) + 100, fmod(k * 97.0, H - 220) + 90)
-		var p: Vector2 = c + Vector2(cos(clock * 0.7 + k) * 60.0, sin(clock * 1.1 + k * 2.0) * 30.0)
-		var flap: float = absf(sin(clock * 14.0 + k)) * 5.0 + 1.0
-		var col: Color = [Color(1.0, 0.85, 0.3), Color(0.95, 0.55, 0.85), Color(0.6, 0.8, 1.0)][i % 3]
-		Art.ellipse(overlay, p + Vector2(-3, 0), flap, 4.0, col)
-		Art.ellipse(overlay, p + Vector2(3, 0), flap, 4.0, col)
-	for i in 4:
-		var k2: float = float(seed_base + i * 3)
-		var x: float = fmod(clock * (50.0 + i * 12.0) + k2 * 211.0, W + 100) - 50
-		var y: float = 70.0 + fmod(k2 * 53.0, 160.0) + sin(clock * 2.0 + k2) * 10.0
-		var wing: float = sin(clock * 9.0 + k2) * 5.0
-		overlay.draw_polyline(PackedVector2Array([Vector2(x - 8, y - wing), Vector2(x, y), Vector2(x + 8, y - wing)]), Color(0.15, 0.12, 0.1), 2.0)
-
-
-func _draw_hedges() -> void:
-	for s in solids:
-		if s.size.x >= EDGE - 0.5 and s.size.y >= EDGE - 0.5 and (s.position.x <= 0.5 or s.position.y <= 0.5 or s.end.x >= W - 0.5 or s.end.y >= H - 0.5):
-			Art.bush(overlay, s.grow(6), clock, 1.0, Color(0.8, 0.85, 0.8))
-
-
-func _draw_overlay() -> void:
-	if def.is_empty():
-		return
-	var hidden_feet: Vector2 = player.position + Vector2(0, -4)
-	for b in def["bushes"]:
-		var alpha: float = 0.72 if b.grow(-6).has_point(hidden_feet) else 1.0
-		Art.bush(overlay, b, clock, alpha, Color.WHITE)
-	if def.has("thicket"):
-		var inside: bool = def["thicket"].has_point(hidden_feet)
-		Art.bush(overlay, def["thicket"], clock, 0.75 if inside else 1.0, Color(0.7, 0.8, 0.7))
-	for t in def["trees"]:
-		Art.tree_canopy(overlay, Vector2(float(t[0]), float(t[1])), 1.0, t[2], clock, fruit_taken and t[2] == "knowledge")
-	if serpent_visible:
-		Art.draw_serpent(overlay, Vector2(790, 236), 2.2, clock, -1.0)
-	if fruit_visible:
-		overlay.draw_circle(fruit_pos, 6.0, Color(0.8, 0.08, 0.1))
-		overlay.draw_line(fruit_pos + Vector2(0, -6), fruit_pos + Vector2(1, -9), Color(0.3, 0.2, 0.1), 1.5)
-	_draw_hedges()
-	if Game.phase != "fall":
-		_draw_ambient_life()
-	if prompt_target != null and Game.can_act():
-		var at: Vector2 = GOD_POS + Vector2(0, -70) if prompt_target is String else prompt_target.position + Vector2(0, -70)
-		overlay.draw_rect(Rect2(at - Vector2(16, 14), Vector2(32, 26)), Color(0, 0, 0, 0.75))
-		overlay.draw_rect(Rect2(at - Vector2(16, 14), Vector2(32, 26)), Color(1, 1, 1), false, 2.0)
-		overlay.draw_string(ThemeDB.fallback_font, at + Vector2(-6, 6), "E", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)

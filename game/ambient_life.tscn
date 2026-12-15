@@ -1,0 +1,129 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/ambient_life.gd" id="1"]
+
+[node name="AmbientLife" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Butterflies" type="Node2D" parent="."]
+
+[node name="Butterfly1" type="Node2D" parent="Butterflies"]
+position = Vector2(100, 120)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly1"]
+color = Color(1, 0.85, 0.3, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly1"]
+color = Color(1, 0.85, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly2" type="Node2D" parent="Butterflies"]
+position = Vector2(260, 200)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly2"]
+color = Color(0.95, 0.55, 0.85, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly2"]
+color = Color(0.95, 0.55, 0.85, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly3" type="Node2D" parent="Butterflies"]
+position = Vector2(430, 100)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly3"]
+color = Color(0.6, 0.8, 1, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly3"]
+color = Color(0.6, 0.8, 1, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly4" type="Node2D" parent="Butterflies"]
+position = Vector2(590, 240)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly4"]
+color = Color(1, 0.85, 0.3, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly4"]
+color = Color(1, 0.85, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly5" type="Node2D" parent="Butterflies"]
+position = Vector2(760, 140)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly5"]
+color = Color(0.95, 0.55, 0.85, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly5"]
+color = Color(0.95, 0.55, 0.85, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly6" type="Node2D" parent="Butterflies"]
+position = Vector2(930, 210)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly6"]
+color = Color(0.6, 0.8, 1, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly6"]
+color = Color(0.6, 0.8, 1, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly7" type="Node2D" parent="Butterflies"]
+position = Vector2(1080, 100)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly7"]
+color = Color(1, 0.85, 0.3, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly7"]
+color = Color(1, 0.85, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly8" type="Node2D" parent="Butterflies"]
+position = Vector2(360, 310)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly8"]
+color = Color(0.95, 0.55, 0.85, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly8"]
+color = Color(0.95, 0.55, 0.85, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Butterfly9" type="Node2D" parent="Butterflies"]
+position = Vector2(840, 320)
+
+[node name="LeftWing" type="Polygon2D" parent="Butterflies/Butterfly9"]
+color = Color(0.6, 0.8, 1, 1)
+polygon = PackedVector2Array(0, 0, -7, -5, -12, -3, -10, 2, -3, 3)
+
+[node name="RightWing" type="Polygon2D" parent="Butterflies/Butterfly9"]
+color = Color(0.6, 0.8, 1, 1)
+polygon = PackedVector2Array(0, 0, 7, -5, 12, -3, 10, 2, 3, 3)
+
+[node name="Birds" type="Node2D" parent="."]
+
+[node name="Bird1" type="Line2D" parent="Birds"]
+points = PackedVector2Array(-8, -5, 0, 0, 8, -5)
+width = 2.0
+default_color = Color(0.15, 0.12, 0.1, 1)
+
+[node name="Bird2" type="Line2D" parent="Birds"]
+points = PackedVector2Array(-8, -5, 0, 0, 8, -5)
+width = 2.0
+default_color = Color(0.15, 0.12, 0.1, 1)
+
+[node name="Bird3" type="Line2D" parent="Birds"]
+points = PackedVector2Array(-8, -5, 0, 0, 8, -5)
+width = 2.0
+default_color = Color(0.15, 0.12, 0.1, 1)
+
+[node name="Bird4" type="Line2D" parent="Birds"]
+points = PackedVector2Array(-8, -5, 0, 0, 8, -5)
+width = 2.0
+default_color = Color(0.15, 0.12, 0.1, 1)

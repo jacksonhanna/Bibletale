@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[node name="InteractionPrompt" type="Node2D"]
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.75)
+polygon = PackedVector2Array(-16, -14, 16, -14, 16, 12, -16, 12)
+
+[node name="Border" type="Line2D" parent="."]
+points = PackedVector2Array(-16, -14, 16, -14, 16, 12, -16, 12, -16, -14)
+width = 2.0
+default_color = Color(1, 1, 1, 1)
+
+[node name="Key" type="Label" parent="."]
+offset_left = -6.0
+offset_top = -11.0
+offset_right = 10.0
+offset_bottom = 11.0
+theme_override_font_sizes/font_size = 18
+text = "E"

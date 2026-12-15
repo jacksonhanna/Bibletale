@@ -1,0 +1,92 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tree_visual.gd" id="1"]
+
+[node name="Tree" type="Node2D"]
+script = ExtResource("1")
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(-26, 2, -18, -6, 0, -9, 18, -6, 26, 2, 18, 8, 0, 10, -18, 8)
+
+[node name="Trunk" type="Polygon2D" parent="."]
+position = Vector2(0, -22)
+color = Color(0.42, 0.28, 0.16, 1)
+polygon = PackedVector2Array(-8, -24, 8, -24, 8, 24, 14, 26, 10, 30, -10, 30, -14, 26, -8, 24)
+
+[node name="CanopyGroup" type="Node2D" parent="."]
+position = Vector2(0, -66)
+
+[node name="LifeGlow" type="Polygon2D" parent="CanopyGroup"]
+visible = false
+color = Color(1, 0.95, 0.6, 0.12)
+polygon = PackedVector2Array(-64, 0, -59, -24, -45, -45, -24, -59, 0, -64, 24, -59, 45, -45, 59, -24, 64, 0, 59, 24, 45, 45, 24, 59, 0, 64, -24, 59, -45, 45, -59, 24)
+
+[node name="CanopyShadow" type="Polygon2D" parent="CanopyGroup"]
+color = Color(0.12, 0.38, 0.15, 1)
+polygon = PackedVector2Array(-58, 12, -56, -15, -42, -35, -19, -46, 8, -45, 35, -36, 53, -15, 59, 8, 43, 29, 19, 39, -14, 39, -41, 29)
+
+[node name="Canopy" type="Polygon2D" parent="CanopyGroup"]
+color = Color(0.16, 0.48, 0.20, 1)
+polygon = PackedVector2Array(-46, 8, -48, -12, -34, -30, -14, -38, 8, -36, 31, -31, 45, -12, 49, 8, 34, 24, 14, 31, -14, 30, -34, 22)
+
+[node name="FigLeaves" type="Node2D" parent="CanopyGroup"]
+visible = false
+
+[node name="FigLeafLeft" type="Polygon2D" parent="CanopyGroup/FigLeaves"]
+position = Vector2(-24, 2)
+color = Color(0.44, 0.56, 0.20, 1)
+polygon = PackedVector2Array(-15, 0, -12, -12, -5, -17, 0, -8, 7, -15, 12, -4, 17, -8, 16, 3, 5, 10, -6, 9)
+
+[node name="FigLeafRight" type="Polygon2D" parent="CanopyGroup/FigLeaves"]
+position = Vector2(19, -17)
+rotation = -0.5
+color = Color(0.44, 0.56, 0.20, 1)
+polygon = PackedVector2Array(-15, 0, -12, -12, -5, -17, 0, -8, 7, -15, 12, -4, 17, -8, 16, 3, 5, 10, -6, 9)
+
+[node name="FigLeafLow" type="Polygon2D" parent="CanopyGroup/FigLeaves"]
+position = Vector2(23, 16)
+rotation = 0.5
+color = Color(0.44, 0.56, 0.20, 1)
+polygon = PackedVector2Array(-15, 0, -12, -12, -5, -17, 0, -8, 7, -15, 12, -4, 17, -8, 16, 3, 5, 10, -6, 9)
+
+[node name="LifeFruit" type="Node2D" parent="CanopyGroup"]
+visible = false
+
+[node name="Fruit1" type="Polygon2D" parent="CanopyGroup/LifeFruit"]
+position = Vector2(-24, 6)
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(-5, 0, -4, -4, 0, -5, 4, -3, 5, 1, 2, 5, -3, 4)
+
+[node name="Fruit2" type="Polygon2D" parent="CanopyGroup/LifeFruit"]
+position = Vector2(18, -16)
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(-5, 0, -4, -4, 0, -5, 4, -3, 5, 1, 2, 5, -3, 4)
+
+[node name="Fruit3" type="Polygon2D" parent="CanopyGroup/LifeFruit"]
+position = Vector2(6, 14)
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(-5, 0, -4, -4, 0, -5, 4, -3, 5, 1, 2, 5, -3, 4)
+
+[node name="KnowledgeFruit" type="Node2D" parent="CanopyGroup"]
+visible = false
+
+[node name="Fruit1" type="Polygon2D" parent="CanopyGroup/KnowledgeFruit"]
+position = Vector2(-22, 2)
+color = Color(0.80, 0.08, 0.10, 1)
+polygon = PackedVector2Array(-5, 0, -4, -4, 0, -5, 4, -3, 5, 1, 2, 5, -3, 4)
+
+[node name="Fruit2" type="Polygon2D" parent="CanopyGroup/KnowledgeFruit"]
+position = Vector2(16, -18)
+color = Color(0.80, 0.08, 0.10, 1)
+polygon = PackedVector2Array(-5, 0, -4, -4, 0, -5, 4, -3, 5, 1, 2, 5, -3, 4)
+
+[node name="Fruit3" type="Polygon2D" parent="CanopyGroup/KnowledgeFruit"]
+position = Vector2(26, 10)
+color = Color(0.80, 0.08, 0.10, 1)
+polygon = PackedVector2Array(-5, 0, -4, -4, 0, -5, 4, -3, 5, 1, 2, 5, -3, 4)
+
+[node name="Fruit4" type="Polygon2D" parent="CanopyGroup/KnowledgeFruit"]
+position = Vector2(-6, 16)
+color = Color(0.80, 0.08, 0.10, 1)
+polygon = PackedVector2Array(-5, 0, -4, -4, 0, -5, 4, -3, 5, 1, 2, 5, -3, 4)

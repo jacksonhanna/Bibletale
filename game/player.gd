@@ -1,7 +1,5 @@
 extends Node2D
 
-const Art = preload("res://game/art.gd")
-
 const SPEED := 210.0
 
 var world: Node
@@ -13,6 +11,11 @@ var clock: float = 0.0
 var hidden_alpha: float = 1.0
 var scripted: bool = false
 var scripted_moving: bool = false
+@onready var visual: Node2D = $PersonVisual
+
+
+func _ready() -> void:
+	scale = Vector2.ONE * 1.15
 
 
 func _process(delta: float) -> void:
@@ -26,7 +29,11 @@ func _process(delta: float) -> void:
 			_try_move(Vector2(dir.x, 0) * SPEED * delta)
 			_try_move(Vector2(0, dir.y) * SPEED * delta)
 	modulate.a = hidden_alpha
-	queue_redraw()
+	visual.set("who", who)
+	visual.set("dress", dress)
+	visual.set("facing", facing)
+	visual.set("moving", moving)
+	visual.set("clock", clock)
 
 
 func _try_move(step: Vector2) -> void:
@@ -49,7 +56,3 @@ func walk_to(target: Vector2, duration: float) -> void:
 	await tw.finished
 	scripted_moving = false
 	scripted = false
-
-
-func _draw() -> void:
-	Art.draw_person(self, Vector2.ZERO, 1.15, who, dress, clock, moving, facing)

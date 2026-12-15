@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const Art = preload("res://game/art.gd")
+const BulletScene: PackedScene = preload("res://game/battle_bullet.tscn")
 
 signal finished(result: String)
 signal _step(value: int)
@@ -13,7 +13,6 @@ const MAX_RESOLVE := 60.0
 
 var species: String = ""
 var nickname: String = ""
-var canvas: Control
 var state: String = "message"
 var message: String = ""
 var message_shown: float = 0.0
@@ -32,15 +31,32 @@ var hit_flash: float = 0.0
 var clock: float = 0.0
 var open_frame: int = 0
 var auto_timer: float = 0.0
+@onready var animal_area: Node2D = $Animal
+@onready var nickname_label: Label = $Nickname
+@onready var resolve_fill: ColorRect = $ResolveFill
+@onready var box: Panel = $Box
+@onready var dodge_box: Panel = $DodgeBox
+@onready var message_label: Label = $Box/Message
+@onready var strike_bar: ColorRect = $Box/StrikeBar
+@onready var strike_hint: Label = $Box/StrikeHint
+@onready var marker: ColorRect = $Box/StrikeBar/Marker
+@onready var soul_visual: Node2D = $Soul
+@onready var bullet_container: Node2D = $Bullets
+@onready var instructions: Label = $Instructions
+@onready var shame_fill: ColorRect = $ShameFill
+@onready var mood_label: Label = $Mood
+var bullet_labels: Array[Label] = []
 
 
 func _ready() -> void:
-	layer = 15
 	nickname = Game.name_of(species)
-	canvas = Control.new()
-	canvas.size = Vector2(W, H)
-	canvas.draw.connect(_draw_battle)
-	add_child(canvas)
+	nickname_label.text = nickname.to_upper()
+	for animal in animal_area.get_children():
+		animal.visible = animal.name == species
+	for _i in 32:
+		var bullet: Label = BulletScene.instantiate()
+		bullet_container.add_child(bullet)
+		bullet_labels.append(bullet)
 	_run.call_deferred()
 
 
@@ -133,7 +149,6 @@ func _process(delta: float) -> void:
 	clock += delta
 	hit_flash = maxf(0.0, hit_flash - delta)
 	invuln = maxf(0.0, invuln - delta)
-	canvas.queue_redraw()
 	match state:
 		"message":
 			message_shown += delta * 60.0
@@ -161,6 +176,7 @@ func _process(delta: float) -> void:
 				_step.emit(dmg)
 		"dodge":
 			_update_dodge(delta)
+	_sync_visuals()
 
 
 func _update_dodge(delta: float) -> void:
@@ -217,57 +233,33 @@ func _spawn_bullet() -> void:
 	bullets.append(b)
 
 
-func _draw_battle() -> void:
-	var font: Font = ThemeDB.fallback_font
-	canvas.draw_rect(Rect2(0, 0, W, H), Color(0.04, 0.03, 0.06))
-	for i in 16:
-		var x: float = fmod(i * 97.0 + clock * 12.0, W)
-		canvas.draw_line(Vector2(x, 0), Vector2(x - 120, H), Color(0.3, 0.1, 0.2, 0.15), 30)
-	var mood: String = "sad" if resolve <= 0.0 else "laugh"
-	var shake := Vector2(sin(clock * 60.0) * 6.0, 0) if hit_flash > 0.0 else Vector2.ZERO
-	Art.draw_animal(canvas, species, Vector2(W * 0.5 - 10, 250) + shake, 5.0, 1.0, clock, mood, false)
-	canvas.draw_string(font, Vector2(0, 40), nickname.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, W, 26, Color(1, 0.85, 0.5))
-	var rr := Rect2(W * 0.5 - 90, 52, 180, 10)
-	canvas.draw_rect(rr, Color(0.15, 0.1, 0.1))
-	canvas.draw_rect(Rect2(rr.position, Vector2(rr.size.x * maxf(0.0, resolve) / MAX_RESOLVE, rr.size.y)), Color(0.95, 0.75, 0.3))
-
-	var box: Rect2 = BOX
-	if state != "dodge":
-		box = Rect2(176, 300, 800, 160)
-	canvas.draw_rect(box, Color(0, 0, 0))
-	canvas.draw_rect(box, Color(1, 1, 1), false, 4.0)
-	match state:
-		"message", "menu", "wait":
-			var shown: String = message.left(int(message_shown))
-			canvas.draw_multiline_string(font, box.position + Vector2(24, 44), shown, HORIZONTAL_ALIGNMENT_LEFT, box.size.x - 48, 24, 4, Color(1, 1, 1))
-		"strike":
-			var bar := Rect2(box.position + Vector2(60, 60), Vector2(box.size.x - 120, 40))
-			canvas.draw_rect(bar, Color(0.15, 0.15, 0.2))
-			canvas.draw_rect(Rect2(bar.get_center() - Vector2(30, 20), Vector2(60, 40)), Color(0.9, 0.7, 0.2, 0.6))
-			canvas.draw_rect(Rect2(bar.get_center() - Vector2(8, 20), Vector2(16, 40)), Color(1, 0.9, 0.4))
-			canvas.draw_rect(bar, Color(1, 1, 1), false, 2.0)
-			var cx: float = bar.position.x + bar.size.x * strike_x
-			canvas.draw_rect(Rect2(cx - 3, bar.position.y - 8, 6, bar.size.y + 16), Color(1, 1, 1))
-			canvas.draw_string(font, box.position + Vector2(0, 140), "Press E when the line is in the middle.", HORIZONTAL_ALIGNMENT_CENTER, box.size.x, 18, Color(0.8, 0.8, 0.8))
-		"dodge":
-			for b in bullets:
-				canvas.draw_string(font, b["pos"] + Vector2(-b["w"] * 0.5, 7), b["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1.0, 0.4, 0.45))
-			if invuln <= 0.0 or fmod(clock, 0.16) < 0.08:
-				Art.fig_leaf(canvas, soul + Vector2(0, 7), 9.0, -PI * 0.5)
-	var items_y: float = 500.0
-	for i in menu_items.size():
-		var r := Rect2(236 + i * 240, items_y, 200, 52)
-		var sel: bool = state == "menu" and i == menu_index
-		var col := Color(1.0, 0.8, 0.3) if sel else Color(0.7, 0.55, 0.3)
-		canvas.draw_rect(r, Color(0, 0, 0))
-		canvas.draw_rect(r, col, false, 3.0)
-		canvas.draw_string(font, r.position + Vector2(0, 34), menu_items[i], HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 22, col)
-	canvas.draw_string(font, Vector2(236, 596), "SHAME", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.9))
-	var sr := Rect2(310, 580, 300, 20)
-	canvas.draw_rect(sr, Color(0.1, 0.05, 0.08))
-	canvas.draw_rect(Rect2(sr.position, Vector2(sr.size.x * Game.shame / 100.0, sr.size.y)), Color(0.85, 0.2, 0.3))
-	canvas.draw_rect(sr, Color(1, 1, 1), false, 2.0)
-	if state == "menu":
-		canvas.draw_string(font, Vector2(640, 596), "A / D to choose, E to confirm", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.7, 0.7, 0.7))
-	elif state == "dodge":
-		canvas.draw_string(font, Vector2(640, 596), "Move the leaf. Dodge the laughter.", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.7, 0.7, 0.7))
+func _sync_visuals() -> void:
+	var is_dodging: bool = state == "dodge"
+	box.visible = not is_dodging
+	dodge_box.visible = is_dodging
+	message_label.visible = state in ["message", "menu", "wait"]
+	message_label.text = message
+	message_label.visible_characters = int(message_shown) if state == "message" else -1
+	strike_bar.visible = state == "strike"
+	strike_hint.visible = state == "strike"
+	marker.position.x = 680.0 * strike_x - 3.0
+	resolve_fill.size.x = 180.0 * clampf(resolve / MAX_RESOLVE, 0.0, 1.0)
+	shame_fill.size.x = 300.0 * Game.shame / 100.0
+	soul_visual.visible = is_dodging and (invuln <= 0.0 or fmod(clock, 0.16) < 0.08)
+	soul_visual.position = soul + Vector2(0, 7)
+	var animal_shake: float = sin(clock * 60.0) * 6.0 if hit_flash > 0.0 else 0.0
+	animal_area.position.x = W * 0.5 - 10.0 + animal_shake
+	mood_label.text = "..." if resolve <= 0.0 else "HA!"
+	instructions.text = "Move the leaf. Dodge the laughter." if is_dodging else "A / D to choose, E to confirm" if state == "menu" else ""
+	$Menu/Strike/SelectedBorder.visible = state == "menu" and menu_index == 0
+	$Menu/CallName/SelectedBorder.visible = state == "menu" and menu_index == 1
+	$Menu/Run/SelectedBorder.visible = state == "menu" and menu_index == 2
+	for i in bullet_labels.size():
+		var label: Label = bullet_labels[i]
+		label.visible = is_dodging and i < bullets.size()
+		if not label.visible:
+			continue
+		var bullet: Dictionary = bullets[i]
+		label.text = bullet["text"]
+		label.position = bullet["pos"] + Vector2(-bullet["w"] * 0.5, -9)
+		label.size.x = bullet["w"]

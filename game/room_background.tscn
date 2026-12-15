@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[node name="RoomBackground" type="Node2D"]
+
+[node name="Ground" type="Polygon2D" parent="."]
+color = Color(0.36, 0.62, 0.28, 1)
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
+
+[node name="Grass" type="Polygon2D" parent="."]
+color = Color(0.24, 0.45, 0.18, 0.35)
+polygon = PackedVector2Array(0, 540, 1152, 520, 1152, 648, 0, 648)
+
+[node name="PathNorth" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.58, 0.57, 0.38, 1)
+polygon = PackedVector2Array(536, 0, 616, 0, 616, 324, 536, 324)
+
+[node name="PathSouth" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.58, 0.57, 0.38, 1)
+polygon = PackedVector2Array(536, 324, 616, 324, 616, 648, 536, 648)
+
+[node name="PathWest" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.58, 0.57, 0.38, 1)
+polygon = PackedVector2Array(0, 284, 576, 284, 576, 364, 0, 364)
+
+[node name="PathEast" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.58, 0.57, 0.38, 1)
+polygon = PackedVector2Array(576, 284, 1152, 284, 1152, 364, 576, 364)
+
+[node name="PathCenter" type="Polygon2D" parent="."]
+color = Color(0.58, 0.57, 0.38, 1)
+polygon = PackedVector2Array(536, 284, 616, 284, 616, 364, 536, 364)
+
+[node name="Pool" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(860, 470)
+color = Color(0.20, 0.45, 0.78, 1)
+polygon = PackedVector2Array(0, 0, 140, 0, 140, 70, 0, 70)
+
+[node name="River" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(40, 440)
+color = Color(0.20, 0.45, 0.78, 1)
+polygon = PackedVector2Array(0, 0, 1072, 0, 1072, 120, 0, 120)
+
+[node name="RiverShimmer" type="Node2D" parent="River"]
+
+[node name="Wave1" type="Line2D" parent="River/RiverShimmer"]
+position = Vector2(12, 20)
+points = PackedVector2Array(0, 0, 110, 0, 220, 0, 330, 0, 440, 0, 550, 0, 660, 0, 770, 0, 880, 0, 1040, 0)
+width = 2.0
+default_color = Color(1, 1, 1, 0.25)
+
+[node name="Wave2" type="Line2D" parent="River/RiverShimmer"]
+position = Vector2(0, 55)
+points = PackedVector2Array(0, 0, 110, 0, 220, 0, 330, 0, 440, 0, 550, 0, 660, 0, 770, 0, 880, 0, 1040, 0)
+width = 2.0
+default_color = Color(1, 1, 1, 0.2)
+
+[node name="PathOverlayNorth" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.75, 0.65, 0.45, 0.3)
+polygon = PackedVector2Array(556, 0, 596, 0, 596, 324, 556, 324)
+
+[node name="PathOverlaySouth" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.75, 0.65, 0.45, 0.3)
+polygon = PackedVector2Array(556, 324, 596, 324, 596, 648, 556, 648)
+
+[node name="PathOverlayWest" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.75, 0.65, 0.45, 0.3)
+polygon = PackedVector2Array(0, 304, 576, 304, 576, 344, 0, 344)
+
+[node name="PathOverlayEast" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.75, 0.65, 0.45, 0.3)
+polygon = PackedVector2Array(576, 304, 1152, 304, 1152, 344, 576, 344)
+
+[node name="ThicketGround" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(36, 210)
+color = Color(0.05, 0.18, 0.08, 1)
+polygon = PackedVector2Array(0, 0, 200, 0, 200, 230, 0, 230)
+
+[node name="FlowerPatch" type="Node2D" parent="."]
+visible = false
+
+[node name="Flower1" type="Polygon2D" parent="FlowerPatch"]
+position = Vector2(140, 160)
+color = Color(1, 0.8, 0.9, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower2" type="Polygon2D" parent="FlowerPatch"]
+position = Vector2(285, 210)
+color = Color(1, 1, 0.6, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower3" type="Polygon2D" parent="FlowerPatch"]
+position = Vector2(432, 130)
+color = Color(0.8, 0.8, 1, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower4" type="Polygon2D" parent="FlowerPatch"]
+position = Vector2(580, 230)
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower5" type="Polygon2D" parent="FlowerPatch"]
+position = Vector2(760, 150)
+color = Color(1, 0.8, 0.9, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)
+
+[node name="Flower6" type="Polygon2D" parent="FlowerPatch"]
+position = Vector2(940, 230)
+color = Color(1, 1, 0.6, 1)
+polygon = PackedVector2Array(-3, 0, -2, -3, 0, -4, 2, -3, 3, 0, 2, 3, 0, 4, -2, 3)

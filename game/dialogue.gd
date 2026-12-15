@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-const Art = preload("res://game/art.gd")
-
 signal advanced
 signal chosen(index: int)
 signal name_entered(text: String)
@@ -22,63 +20,33 @@ var char_progress: float = 0.0
 var selected: int = 0
 var open_frame: int = 0
 var portrait_key: String = ""
-var clock: float = 0.0
 var auto_timer: float = 0.0
 var default_name: String = ""
+var choice_options: Array[String] = []
 
 
 func _ready() -> void:
-	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	panel = Panel.new()
-	panel.position = Vector2(76, 452)
-	panel.size = Vector2(1000, 176)
-	panel.add_theme_stylebox_override("panel", _box_style())
-	add_child(panel)
-
-	portrait = Control.new()
-	portrait.position = Vector2(14, 14)
-	portrait.size = Vector2(148, 148)
-	portrait.draw.connect(func() -> void: Art.draw_portrait(portrait, Rect2(Vector2.ZERO, portrait.size), portrait_key, clock))
-	panel.add_child(portrait)
-
-	speaker_label = Label.new()
-	speaker_label.add_theme_font_size_override("font_size", 20)
-	speaker_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
-	panel.add_child(speaker_label)
-
-	text_label = Label.new()
-	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text_label.add_theme_font_size_override("font_size", 23)
-	text_label.add_theme_color_override("font_color", Color(0.97, 0.95, 0.9))
-	panel.add_child(text_label)
-
-	name_edit = LineEdit.new()
+	panel = $DialoguePanel
+	portrait = $DialoguePanel/Portrait
+	speaker_label = $DialoguePanel/Speaker
+	text_label = $DialoguePanel/Text
+	name_edit = $DialoguePanel/NameEdit
+	choice_panel = $ChoicePanel
+	choice_labels = [
+		$ChoicePanel/Option0, $ChoicePanel/Option1, $ChoicePanel/Option2,
+		$ChoicePanel/Option3, $ChoicePanel/Option4,
+	]
 	name_edit.max_length = 14
-	name_edit.add_theme_font_size_override("font_size", 24)
 	name_edit.text_submitted.connect(_on_name_submitted)
 	name_edit.hide()
-	panel.add_child(name_edit)
-
-	choice_panel = Panel.new()
-	choice_panel.add_theme_stylebox_override("panel", _box_style())
 	choice_panel.hide()
-	add_child(choice_panel)
-	panel.hide()
-
-
-func _box_style() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.04, 0.04, 0.06, 0.96)
-	sb.border_color = Color(0.95, 0.92, 0.8)
-	sb.set_border_width_all(4)
-	sb.set_corner_radius_all(4)
-	return sb
 
 
 func _layout(speaker: String, key: String) -> void:
 	portrait_key = key
 	portrait.visible = key != ""
+	portrait.call("set_portrait", key)
 	var x: float = 180.0 if key != "" else 26.0
 	speaker_label.text = speaker
 	speaker_label.visible = speaker != ""
@@ -132,21 +100,17 @@ func choose(prompt: String, options: Array, speaker: String = "", key: String = 
 	_open(prompt, speaker, key)
 	mode = "choice"
 	selected = 0
-	for l in choice_labels:
-		l.queue_free()
-	choice_labels.clear()
+	choice_options.clear()
 	var width: float = 360.0
 	for opt in options:
-		width = maxf(width, 60.0 + String(opt).length() * 12.5)
+		var option_text: String = Game.fill(String(opt))
+		choice_options.append(option_text)
+		width = maxf(width, 60.0 + option_text.length() * 12.5)
+		if choice_options.size() > choice_labels.size():
+			push_error("Dialogue scene supports at most %d choices." % choice_labels.size())
+			return 0
 	choice_panel.size = Vector2(width, 24 + options.size() * 36)
 	choice_panel.position = Vector2(1076 - width, 448 - choice_panel.size.y)
-	for i in options.size():
-		var l := Label.new()
-		l.add_theme_font_size_override("font_size", 22)
-		l.position = Vector2(20, 12 + i * 36)
-		l.set_meta("text", Game.fill(String(options[i])))
-		choice_panel.add_child(l)
-		choice_labels.append(l)
 	_refresh_choices()
 	choice_panel.hide()
 	var index: int = await chosen
@@ -184,17 +148,17 @@ func _on_name_submitted(text: String) -> void:
 func _refresh_choices() -> void:
 	for i in choice_labels.size():
 		var l: Label = choice_labels[i]
+		l.visible = i < choice_options.size()
+		if not l.visible:
+			continue
 		var marker: String = "> " if i == selected else "   "
-		l.text = marker + String(l.get_meta("text"))
+		l.text = marker + choice_options[i]
 		l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3) if i == selected else Color(0.9, 0.9, 0.9))
 
 
 func _process(delta: float) -> void:
-	clock += delta
 	if mode == "":
 		return
-	if portrait.visible:
-		portrait.queue_redraw()
 	if mode == "name":
 		if Game.debug("auto"):
 			_on_name_submitted("")
@@ -223,7 +187,7 @@ func _process(delta: float) -> void:
 				selected = posmod(selected - 1, choice_labels.size())
 				_refresh_choices()
 			elif Input.is_action_just_pressed("move_down"):
-				selected = posmod(selected + 1, choice_labels.size())
+				selected = posmod(selected + 1, choice_options.size())
 				_refresh_choices()
 			elif confirm:
 				var pick: int = selected
